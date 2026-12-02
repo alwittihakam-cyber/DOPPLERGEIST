@@ -172,7 +172,7 @@ def load_tracks(path, max_gap_s=30.0, type_database=None, bounds=None, time_rang
                 continue
             v,counts = _segment_velocity(chunk)
             for name,count in counts.items():
-                inferred_components[name]+=counts
+                inferred_components[name]+=count
             identifier = str(flight_id) + (f":{index}" if chunks.max() else "")
             track = Track(identifier, chunk.time_s.to_numpy(), chunk.lat.to_numpy(),
                           chunk.lon.to_numpy(), chunk.alt_m.to_numpy(), code, v)
